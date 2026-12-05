@@ -1,0 +1,17 @@
+{
+  "name": "inference-tokenizer-cache-validator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verify tokenizer cache hits after tokenizer version / normalization / special-token changes, with pollution and cleanup scope reports.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fixture": "node examples/build-fixture.mjs",
+    "demo": "node src/cli.js --demo",
+    "check": "node src/cli.js examples/cache-hits.json --strict"
+  },
+  "license": "MIT"
+}

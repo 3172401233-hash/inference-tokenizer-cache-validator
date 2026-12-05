@@ -1,0 +1,480 @@
+{
+  "schema": "tokenizer-cache-hit-input/v1",
+  "description": "Deterministic fixture for tokenizer cache verification. Cached snapshots are produced by the mock tokenizer in src/tokenizer.js; no real tokenizer is used.",
+  "generatedBy": "examples/build-fixture.mjs",
+  "records": [
+    {
+      "id": "r01-upgrade-normalization-and-stop-id",
+      "tenantId": "acme",
+      "tokenizerVersion": "2.0.0",
+      "model": "demo-llm",
+      "text": "Ｈｅｌｌｏ   Ｗｏｒｌｄ<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|eot|>": 201,
+        "<|sep|>": 202,
+        "<tenant:acme>": 9001
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 16,
+        "strategy": "right"
+      },
+      "cacheKey": "model:demo-llm",
+      "cached": {
+        "tokenIds": [
+          128266,
+          164955,
+          101
+        ],
+        "tokens": [
+          "Ｈｅｌｌｏ",
+          "Ｗｏｒｌｄ",
+          "<|eot|>"
+        ],
+        "length": 3,
+        "truncated": false,
+        "originalLength": 3,
+        "stopTokenIds": [
+          101
+        ],
+        "stopTokenPositions": [
+          2
+        ],
+        "tokenizerVersion": "1.0.0",
+        "tenantId": "acme"
+      }
+    },
+    {
+      "id": "r02-upgrade-truncation-drops-stop",
+      "tenantId": "acme",
+      "tokenizerVersion": "2.0.0",
+      "model": "demo-llm",
+      "text": "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|eot|>": 201,
+        "<|sep|>": 202,
+        "<tenant:acme>": 9001
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 16,
+        "strategy": "right"
+      },
+      "cacheKey": "model:demo-llm",
+      "cached": {
+        "tokenIds": [
+          116105,
+          128228,
+          131838,
+          149372,
+          147049,
+          150335,
+          141152,
+          129378,
+          177383,
+          167648,
+          166952,
+          110573,
+          140145,
+          127392,
+          117058,
+          184280,
+          132385,
+          101499,
+          141672,
+          115886,
+          107148,
+          105406,
+          125458,
+          169027,
+          101
+        ],
+        "tokens": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta",
+          "epsilon",
+          "zeta",
+          "eta",
+          "theta",
+          "iota",
+          "kappa",
+          "lambda",
+          "mu",
+          "nu",
+          "xi",
+          "omicron",
+          "pi",
+          "rho",
+          "sigma",
+          "tau",
+          "upsilon",
+          "phi",
+          "chi",
+          "psi",
+          "omega",
+          "<|eot|>"
+        ],
+        "length": 25,
+        "truncated": false,
+        "originalLength": 25,
+        "stopTokenIds": [
+          101
+        ],
+        "stopTokenPositions": [
+          24
+        ],
+        "tokenizerVersion": "1.0.0",
+        "tenantId": "acme"
+      }
+    },
+    {
+      "id": "r03-multi-tenant-custom-token-split",
+      "tenantId": "globex",
+      "tokenizerVersion": "2.0.0",
+      "model": "demo-llm",
+      "text": "Deploy <tenant:globex> quota now<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|eot|>": 201,
+        "<|sep|>": 202,
+        "<tenant:globex>": 9002
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 16,
+        "strategy": "right"
+      },
+      "cacheKey": "model:demo-llm",
+      "cached": {
+        "tokenIds": [
+          156418,
+          183173,
+          163178,
+          140006,
+          103693,
+          168784,
+          161106,
+          185768,
+          101
+        ],
+        "tokens": [
+          "Deploy",
+          "<",
+          "tenant",
+          ":",
+          "globex",
+          ">",
+          "quota",
+          "now",
+          "<|eot|>"
+        ],
+        "length": 9,
+        "truncated": false,
+        "originalLength": 9,
+        "stopTokenIds": [
+          101
+        ],
+        "stopTokenPositions": [
+          8
+        ],
+        "tokenizerVersion": "1.0.0",
+        "tenantId": "acme"
+      }
+    },
+    {
+      "id": "r04-tenant-same-surface-different-id",
+      "tenantId": "acme",
+      "tokenizerVersion": "2.0.0",
+      "model": "demo-llm",
+      "text": "Use <shared-tag> now<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|eot|>": 201,
+        "<|sep|>": 202,
+        "<shared-tag>": 9101
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 16,
+        "strategy": "right"
+      },
+      "cacheKey": "model:demo-llm",
+      "cached": {
+        "tokenIds": [
+          127256,
+          9102,
+          185768,
+          201
+        ],
+        "tokens": [
+          "use",
+          "<shared-tag>",
+          "now",
+          "<|eot|>"
+        ],
+        "length": 4,
+        "truncated": false,
+        "originalLength": 4,
+        "stopTokenIds": [
+          201
+        ],
+        "stopTokenPositions": [
+          3
+        ],
+        "tokenizerVersion": "2.0.0",
+        "tenantId": "globex"
+      }
+    },
+    {
+      "id": "r05-valid-fingerprint-hit",
+      "tenantId": "acme",
+      "tokenizerVersion": "2.0.0",
+      "model": "demo-llm",
+      "text": "Cached correctly<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|eot|>": 201,
+        "<|sep|>": 202,
+        "<tenant:acme>": 9001
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 16,
+        "strategy": "right"
+      },
+      "cacheKey": "tokcache:v1:demo-llm:acme:32cd3d097068638dcd76",
+      "cached": {
+        "tokenIds": [
+          132024,
+          144293,
+          201
+        ],
+        "tokens": [
+          "cached",
+          "correctly",
+          "<|eot|>"
+        ],
+        "length": 3,
+        "truncated": false,
+        "originalLength": 3,
+        "stopTokenIds": [
+          201
+        ],
+        "stopTokenPositions": [
+          2
+        ],
+        "tokenizerVersion": "2.0.0",
+        "tenantId": "acme"
+      }
+    },
+    {
+      "id": "r06-stale-fingerprint-key",
+      "tenantId": "acme",
+      "tokenizerVersion": "2.0.0",
+      "model": "demo-llm",
+      "text": "Upgrade me<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|eot|>": 201,
+        "<|sep|>": 202,
+        "<tenant:acme>": 9001
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 16,
+        "strategy": "right"
+      },
+      "cacheKey": "tokcache:v1:demo-llm:acme:5f70fc447a375ceaddf9",
+      "cached": {
+        "tokenIds": [
+          156782,
+          175459,
+          101
+        ],
+        "tokens": [
+          "Upgrade",
+          "me",
+          "<|eot|>"
+        ],
+        "length": 3,
+        "truncated": false,
+        "originalLength": 3,
+        "stopTokenIds": [
+          101
+        ],
+        "stopTokenPositions": [
+          2
+        ],
+        "tokenizerVersion": "1.0.0",
+        "tenantId": "acme"
+      }
+    },
+    {
+      "id": "r07-special-string-and-id-conflict",
+      "tenantId": "cfg",
+      "tokenizerVersion": "2.1.0",
+      "model": "conflict-llm",
+      "text": "Hi<|eot|>",
+      "normalization": {
+        "form": "NFKC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": [
+        {
+          "token": "<|bos|>",
+          "id": 100
+        },
+        {
+          "token": "<|eot|>",
+          "id": 201
+        },
+        {
+          "token": "<|eot|>",
+          "id": 301
+        },
+        {
+          "token": "<|sep|>",
+          "id": 201
+        }
+      ],
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 32,
+        "strategy": "right"
+      },
+      "cacheKey": "model:conflict-llm",
+      "cached": {
+        "tokenIds": [
+          114112,
+          201
+        ],
+        "tokens": [
+          "hi",
+          "<|eot|>"
+        ],
+        "length": 2,
+        "truncated": false,
+        "originalLength": 2,
+        "stopTokenIds": [
+          201
+        ],
+        "stopTokenPositions": [
+          1
+        ],
+        "tokenizerVersion": "2.1.0",
+        "tenantId": "cfg"
+      }
+    },
+    {
+      "id": "r08-normalization-special-collision",
+      "tenantId": "cfg",
+      "tokenizerVersion": "2.1.0",
+      "model": "norm-llm",
+      "text": "Done<|eot|>",
+      "normalization": {
+        "form": "NFC",
+        "lowercase": true,
+        "trim": true,
+        "collapseWhitespace": true,
+        "replace": []
+      },
+      "specialTokens": {
+        "<|bos|>": 100,
+        "<|EOT|>": 201,
+        "<|eot|>": 202
+      },
+      "stopTokens": [
+        "<|eot|>"
+      ],
+      "truncation": {
+        "maxLength": 32,
+        "strategy": "right"
+      },
+      "cacheKey": "model:norm-llm",
+      "cached": {
+        "tokenIds": [
+          109598,
+          201
+        ],
+        "tokens": [
+          "done",
+          "<|EOT|>"
+        ],
+        "length": 2,
+        "truncated": false,
+        "originalLength": 2,
+        "stopTokenIds": [
+          201
+        ],
+        "stopTokenPositions": [
+          1
+        ],
+        "tokenizerVersion": "2.1.0",
+        "tenantId": "cfg"
+      }
+    }
+  ]
+}
